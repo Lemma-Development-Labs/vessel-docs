@@ -1,0 +1,57 @@
+---
+title: Changelog
+description: Dated ledger of every change to this documentation, starting at launch.
+sidebar_position: 5
+verified_by: [vessel.wtf, vessel.wtf/litepaper, vessel-team-brief, docs.monad.xyz, viem/ethereum-lists, docs.pendle.finance, github/PerplFoundation]
+verified_at: 2026-08-29
+---
+
+This page is the ledger. Every future change to these docs gets a dated entry
+here: what changed, what it said before, and which source moved it. An undated
+change is a bug.
+
+## 2026-08-29 — docs launch
+
+Three things shipped:
+
+- The site is published.
+- Every page carries verification frontmatter: `verified_by` names the sources
+  actually used on that page, `verified_at` dates the check, and the page
+  footer renders both.
+- This ledger is established.
+
+### Corrections adopted at launch
+
+Each of these was caught in the pre-launch source sweep and shipped corrected
+on day one.
+
+- Monad block and finality figures updated to 300ms blocks and 600ms full
+  finality per current <L k="monadDocs" />; the Vessel litepaper and MONSKILLS
+  v0.7.2 still print the older 400ms/800ms figures and are stale on this point.
+- `monadexplorer.com` dropped; these docs link the explorer set current
+  `docs.monad.xyz` publishes (MonadVision and Monadscan, mainnet and testnet),
+  and the conflicting viem and ethereum-lists entries are recorded as a source
+  conflict.
+- Pendle found already live on Monad mainnet (core contracts deployed; router
+  bytecode confirmed on-chain this session); the tier for the Vessel
+  integration stays PLANNED because no Vessel or Hull market exists there.
+- Perpl delegated-account description corrected against its
+  <L k="perplDelegated">README</L> (separated owner and operator roles behind a
+  function-selector allowlist); the "whitelist-only DeFi delegation" phrase
+  describes the separate PerplFoundation invairiant repo and was removed.
+
+### Statuses at launch
+
+As of 2026-08-29:
+
+| Dependency | Tier | Note |
+| --- | --- | --- |
+| Monad | <StatusBadge tier="LIVE" /> | Base layer; the protocol is live on Monad testnet. |
+| Perpl | <StatusBadge tier="IN_PROGRESS" /> | Deployed contracts hedge SimVenue <SimVenueBadge />, a simulated venue with an owner-settable funding rate behind the `IVenue` interface; Perpl is next. |
+| Kuru | <StatusBadge tier="IN_PROGRESS" /> | Spot-leg integration in development; no deployed route is publicly verifiable. |
+| UniswapV2-compatible routing | <StatusBadge tier="INTERFACE_COMPATIBLE" /> | Vessel implements `IUniswapV2Router02`; no relationship with Uniswap Labs. |
+| Indexing | <StatusBadge tier="IN_PROGRESS" /> | In development. |
+| Oracles | <StatusBadge tier="PLANNED" /> | No provider is named until one is wired and verifiable. |
+| Pendle | <StatusBadge tier="PLANNED" /> | Hull is shaped as a fixed-maturity transferable series to be Pendle-compatible; a design decision, not a listing. |
+
+That is the whole entry. The next one appears when something changes.
