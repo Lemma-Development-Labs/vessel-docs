@@ -1,0 +1,445 @@
+/* ==========================================================================
+   Vessel docs — design system.
+   Tokens are lifted verbatim from https://vessel.wtf/tokens.css
+   ("Single source of truth for every page"), retrieved 2026-08-29.
+   No colour literal may appear below the token block.
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --ink:        #070B10;  /* page base */
+  --abyss:      #05080C;  /* bands, footer, ticker */
+  --hull-bg:    #0B1118;  /* raised surfaces, hover */
+
+  /* Text */
+  --foam:       #EAEEF3;  /* primary text, waterline */
+  --mist:       #B9C6D4;  /* body copy */
+  --steel:      #8FA6BC;  /* labels, hull circle */
+  --slate-lt:   #A9B8C6;  /* secondary body */
+  --slate-warm: #C3CFDB;  /* essay copy */
+  --steel-lt:   #C2D2E0;  /* hull tranche */
+
+  /* Accents */
+  --signal:     #836EF9;  /* one CTA per screen · Monad */
+  --signal-hi:  #957FFF;
+  --signal-lt:  #A79AFB;
+  --signal-ring:#B9ADFC;
+  --on-signal:  #0A0A14;  /* type on signal is ALWAYS this */
+  --funding:    #35D699;  /* positive yield, live status */
+  --brass:      #C9964B;  /* ballast, first-loss, warnings */
+
+  /* Hairlines — never a solid grey */
+  --hairline:   rgba(234, 238, 243, 0.08);
+  --hairline-2: rgba(234, 238, 243, 0.12);
+  --rule:       rgba(234, 238, 243, 0.1);
+
+  /* Type */
+  --sans:    "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
+  --mono:    "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --serif:   "Newsreader", Georgia, "Times New Roman", serif;
+
+  /* Layout */
+  --shell: 1200px;
+  --gutter: 32px;
+
+  /* Washes — token-composed, for chips and bands */
+  --brass-wash:   rgba(201, 150, 75, 0.09);
+  --funding-wash: rgba(53, 214, 153, 0.09);
+  --signal-wash:  rgba(131, 110, 249, 0.12);
+}
+
+/* ===== Infima mapping (dark is the only theme) ===== */
+
+:root,
+[data-theme='dark'] {
+  --ifm-color-scheme: dark;
+  --ifm-background-color: var(--ink);
+  --ifm-background-surface-color: var(--abyss);
+  --ifm-font-color-base: var(--mist);
+  --ifm-heading-color: var(--foam);
+  --ifm-font-family-base: var(--sans);
+  --ifm-heading-font-family: var(--display);
+  --ifm-font-family-monospace: var(--mono);
+  --ifm-font-size-base: 15px;
+  --ifm-line-height-base: 1.7;
+  --ifm-heading-font-weight: 640;
+
+  --ifm-color-primary: var(--signal);
+  --ifm-color-primary-dark: var(--signal);
+  --ifm-color-primary-darker: var(--signal);
+  --ifm-color-primary-darkest: var(--signal);
+  --ifm-color-primary-light: var(--signal-hi);
+  --ifm-color-primary-lighter: var(--signal-lt);
+  --ifm-color-primary-lightest: var(--signal-ring);
+  --ifm-link-color: var(--signal-lt);
+  --ifm-link-hover-color: var(--signal-ring);
+  --ifm-menu-color-active: var(--foam);
+  --ifm-menu-color-background-active: var(--signal-wash);
+
+  --ifm-toc-border-color: var(--hairline);
+  --ifm-table-border-color: var(--hairline-2);
+  --ifm-table-head-color: var(--steel);
+  --ifm-table-stripe-background: transparent;
+  --ifm-hr-border-color: var(--hairline);
+  --ifm-blockquote-border-left-width: 1px;
+  --ifm-blockquote-color: var(--slate-lt);
+
+  --ifm-code-background: rgba(234, 238, 243, 0.06);
+  --ifm-code-font-size: 87%;
+  --ifm-pre-background: var(--abyss);
+
+  --ifm-navbar-background-color: rgba(7, 11, 16, 0.82);
+  --ifm-navbar-height: 64px;
+  --ifm-footer-background-color: var(--abyss);
+  --ifm-footer-color: var(--steel);
+  --ifm-footer-link-color: var(--slate-lt);
+  --ifm-footer-title-color: var(--steel);
+
+  --ifm-menu-color: var(--slate-lt);
+  --ifm-breadcrumb-color-active: var(--foam);
+  --ifm-global-shadow-lw: none;
+  --ifm-global-shadow-md: none;
+  --ifm-global-shadow-tl: none;
+}
+
+/* ===== base, mirroring the landing page ===== */
+
+html {
+  background: var(--ink);
+  color-scheme: dark;
+  scrollbar-color: var(--hairline-2) var(--ink);
+}
+
+body { -webkit-font-smoothing: antialiased; }
+
+.main-wrapper {
+  background: linear-gradient(180deg, var(--ink) 0%, var(--hull-bg) 52%, var(--ink) 100%);
+}
+
+::selection { background: rgba(131, 110, 249, 0.35); }
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* headings — Bricolage display, like the landing hero */
+h1, h2, h3 { letter-spacing: -0.015em; }
+article h1 { font-size: 2.1rem; }
+
+/* mono eyebrow — the landing's section-label idiom, for MDX use */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+
+/* pull-quotes — Newsreader italic, at most one per page */
+.pullquote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.35rem;
+  line-height: 1.55;
+  color: var(--slate-warm);
+  border-left: 1px solid var(--hairline-2);
+  padding-left: 1.25rem;
+  margin: 2rem 0;
+}
+
+/* ===== navbar — sticky, blurred, hairline, like .nav on the landing ===== */
+
+.navbar {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--hairline);
+  box-shadow: none;
+}
+
+.navbar__title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  color: var(--foam);
+}
+
+.navbar__link {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--slate-lt);
+}
+.navbar__link--active { color: var(--foam); }
+
+/* ===== announcement bar — permanent audit status, brass, body-size ===== */
+
+div[class*='announcementBar'] {
+  background: var(--brass-wash);
+  border-bottom: 1px solid var(--brass);
+  font-family: var(--mono);
+  font-size: 15px;
+  letter-spacing: 0.03em;
+  color: var(--brass);
+  height: auto;
+  padding: 6px 0;
+}
+div[class*='announcementBar'] div[class*='content'] { color: var(--brass); }
+
+/* ===== sidebar — mono eyebrow categories, quiet items ===== */
+
+.menu { font-family: var(--sans); font-size: 14px; }
+
+.menu__list-item-collapsible > .menu__link {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+
+.menu__link { border-radius: 7px; }
+
+.theme-doc-sidebar-container {
+  border-right: 1px solid var(--hairline) !important;
+  background: transparent;
+}
+
+/* TOC + breadcrumbs in mono */
+.table-of-contents { font-family: var(--mono); font-size: 12px; }
+.breadcrumbs__link { font-family: var(--mono); font-size: 12px; }
+
+/* ===== tables — hairlines, mono heads, scroll not overflow ===== */
+
+table { display: block; overflow-x: auto; max-width: 100%; }
+
+table th {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+  color: var(--steel);
+  text-align: left;
+}
+
+table th, table td { border: 1px solid var(--hairline-2); }
+
+/* ===== code ===== */
+
+code { border: 1px solid var(--hairline); border-radius: 7px; }
+pre { border: 1px solid var(--hairline); border-radius: 10px; }
+
+/* ===== tranche identity — Hull always steel, Ballast always brass ===== */
+
+.hull { color: var(--steel-lt); }
+.ballast { color: var(--brass); }
+
+/* Funding green marks a value that is live and healthy — never decoration. */
+.live-value { color: var(--funding); font-family: var(--mono); }
+
+.live-dot {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--funding);
+  margin-right: 7px;
+  vertical-align: middle;
+}
+
+/* ===== status badges ===== */
+
+.badge-tier {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  padding: 3px 9px;
+  border: 1px solid;
+  border-radius: 7px;
+  white-space: nowrap;
+  vertical-align: middle;
+  display: inline-block;
+}
+
+.badge-live     { color: var(--funding); border-color: var(--funding); background: var(--funding-wash); }
+.badge-progress { color: var(--brass);   border-color: var(--brass);   background: var(--brass-wash); }
+.badge-compat   { color: var(--steel);   border-color: var(--hairline-2); background: var(--hull-bg); }
+.badge-planned  { color: var(--steel);   border-color: var(--steel);   background: transparent; }
+
+/* ===== chips (landing .chip idiom) ===== */
+
+.chip-label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  padding: 2px 8px;
+  border: 1px solid var(--brass);
+  border-radius: 7px;
+  background: var(--brass-wash);
+  color: var(--brass);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.chip-unverified { color: var(--brass); }
+
+/* ===== integration cards ===== */
+
+.int-card {
+  border: 1px solid var(--hairline-2);
+  border-radius: 10px;
+  background: var(--hull-bg);
+  padding: 16px 18px;
+  margin: 12px 0;
+}
+
+.int-card-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.int-logo { height: 20px; width: auto; }
+.int-logo.grey { filter: grayscale(1) opacity(0.75); }
+.int-name { font-family: var(--display); font-weight: 640; font-size: 15px; color: var(--foam); }
+.int-role { color: var(--slate-lt); font-size: 13px; margin: 8px 0 10px; }
+.int-links { display: flex; gap: 16px; font-family: var(--mono); font-size: 12px; }
+
+/* ===== address table ===== */
+
+.addr-table .addr { font-family: var(--mono); font-size: 12px; word-break: break-all; }
+.addr-table .row-unverified td { background: var(--brass-wash); }
+
+.addr-copy {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--steel);
+  background: transparent;
+  border: 1px solid var(--hairline-2);
+  border-radius: 7px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+.addr-copy:hover { color: var(--foam); border-color: var(--steel); }
+
+/* ===== risk cards ===== */
+
+.risk-card {
+  border: 1px solid var(--hairline-2);
+  border-left-width: 2px;
+  border-radius: 10px;
+  background: var(--hull-bg);
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+.risk-card.sev-high   { border-left-color: var(--brass); }
+.risk-card.sev-medium { border-left-color: var(--steel); }
+.risk-card.sev-low    { border-left-color: var(--hairline-2); }
+
+.risk-title {
+  font-family: var(--display);
+  font-weight: 640;
+  font-size: 15px;
+  color: var(--foam);
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.risk-sev {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  padding: 1px 7px;
+  border: 1px solid;
+  border-radius: 7px;
+}
+.sev-high .risk-sev   { color: var(--brass); border-color: var(--brass); background: var(--brass-wash); }
+.sev-medium .risk-sev { color: var(--brass); border-color: var(--hairline-2); }
+.sev-low .risk-sev    { color: var(--steel); border-color: var(--hairline-2); }
+
+.risk-body { font-size: 14px; color: var(--mist); }
+.risk-mitigation {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hairline);
+  color: var(--slate-lt);
+  font-size: 13px;
+}
+.risk-mitigation strong {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--steel);
+}
+
+/* ===== verification footer chip ===== */
+
+.verified-from {
+  margin-top: 3rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--hairline);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--steel);
+  line-height: 1.9;
+}
+.verified-from a { color: var(--signal-lt); }
+
+/* ===== waterfall diagram ===== */
+
+.waterfall-wrap { display: flex; gap: 16px; flex-wrap: wrap; margin: 1.5rem 0; }
+.waterfall-panel { flex: 1 1 300px; min-width: 280px; }
+.waterfall-panel svg { width: 100%; height: auto; display: block; }
+
+/* ===== footer ===== */
+
+.footer { border-top: 1px solid var(--hairline); }
+.footer__copyright {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--steel);
+  line-height: 1.9;
+  max-width: 72rem;
+  margin: 1.5rem auto 0;
+}
+.footer__title {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* ===== search (local) ===== */
+
+.navbar__search-input {
+  background-color: var(--hull-bg);
+  border: 1px solid var(--hairline-2);
+  border-radius: 7px;
+  color: var(--foam);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+/* ===== admonitions — quiet, hairline, no saturated fills ===== */
+
+.alert {
+  border: 1px solid var(--hairline-2);
+  border-left-width: 2px;
+  border-radius: 10px;
+  background: var(--hull-bg);
+  color: var(--mist);
+  box-shadow: none;
+}
+.alert--warning { border-left-color: var(--brass); --ifm-alert-border-color: var(--brass); }
+.alert--danger  { border-left-color: var(--brass); --ifm-alert-border-color: var(--brass); }
+.alert--info    { border-left-color: var(--steel); --ifm-alert-border-color: var(--steel); }
+.alert--secondary { border-left-color: var(--hairline-2); }
