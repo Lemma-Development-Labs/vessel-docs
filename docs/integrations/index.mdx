@@ -1,0 +1,48 @@
+---
+title: Integrations
+description: The dependency matrix for Vessel, with each integration graded by what is deployed and verifiable as of 2026-08-29.
+sidebar_position: 1
+verified_by: [vessel.wtf, vessel.wtf/litepaper, vessel-repo, vessel-team-brief, docs.monad.xyz, docs.perpl.xyz, docs.kuru.io, puddleswap.org, docs.pendle.finance, monskills/indexer]
+verified_at: 2026-08-29
+---
+
+Vessel names every dependency and grades its own integration status. A logo on this page means code, not a conversation.
+
+## Tiers
+
+| Tier | Meaning | Logo |
+|---|---|---|
+| <StatusBadge tier="LIVE" /> | A deployed Vessel contract calls it, the address is published, and a clickable transaction exists. | Full colour |
+| <StatusBadge tier="IN_PROGRESS" /> | The interface is implemented or the venue is live, but the Vessel route is not deployed or not verifiable. | Greyscale |
+| <StatusBadge tier="INTERFACE_COMPATIBLE" /> | Vessel implements their public standard. No relationship exists. | None |
+| <StatusBadge tier="PLANNED" /> | A named direction. No code. | None |
+
+Each card links to a page with the same eight sections: status, use, what is wired, interface, addresses, a verification step, the failure mode, and links. A dependency without a stated failure mode is an undocumented dependency.
+
+:::note[Testnet, unaudited]
+Vessel is experimental software in testnet. The public repository contains only a README and a licence as of 2026-08-29, so contract names, signatures, and deployed addresses on the linked pages render as unverified until they are published.
+:::
+
+## Matrix
+
+<IntegrationCard name="Monad" tier="LIVE" logo="/logos/monad.svg" role="Base layer" verifyHref="/integrations/monad" docsHref="https://docs.monad.xyz" />
+
+<IntegrationCard name="Perpl" tier="IN_PROGRESS" logo="/logos/perpl.png" role="Hedge venue — SimVenue today" verifyHref="/integrations/perpl" docsHref="https://docs.perpl.xyz" />
+
+<IntegrationCard name="Kuru" tier="IN_PROGRESS" role="Spot leg — on-chain CLOB" verifyHref="/integrations/kuru" docsHref="https://docs.kuru.io" />
+
+<IntegrationCard name="Indexing" tier="IN_PROGRESS" role="Event indexing for transparency" verifyHref="/integrations/indexing" docsHref="https://docs.envio.dev/docs/HyperIndex/envio-cloud-cli" />
+
+<IntegrationCard name="UniswapV2-compatible routing" tier="INTERFACE_COMPATIBLE" role="Fallback spot routing via PuddleSwap on testnet" verifyHref="/integrations/routers" />
+
+<IntegrationCard name="Oracles" tier="PLANNED" role="External price inputs — none wired" verifyHref="/integrations/oracles" docsHref="https://docs.monad.xyz/tooling-and-infra/oracles" />
+
+<IntegrationCard name="Pendle" tier="PLANNED" role="Yield-asset distribution for Hull" verifyHref="/integrations/pendle" docsHref="https://docs.pendle.finance" />
+
+## Notes on the grades
+
+- The hedge venue today is SimVenue <SimVenueBadge />, a simulated venue with an owner-settable funding rate behind the `IVenue` interface. Perpl is next. Perpl itself is live on Monad mainnet and testnet; the Vessel route to it is not.
+- Kuru is live on Monad mainnet and testnet. No deployed Vessel route to it is publicly verifiable.
+- Vessel implements `IUniswapV2Router02`. The venue actually called on testnet is PuddleSwap, a stock Uniswap V2 fork whose addresses are project-published only. There is no relationship with Uniswap Labs.
+- Pendle core contracts are deployed on Monad mainnet. No Hull market exists there; Hull's fixed-maturity, transferable shape is a design decision made with that in mind.
+- Oracles: <L k="monadDocs" /> lists supported providers on both networks. Vessel wires none of them today.
