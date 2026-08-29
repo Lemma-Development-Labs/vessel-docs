@@ -39,6 +39,16 @@ for (const f of files) {
   }
   if (/APR/.test(prose) && !/contract parameter/i.test(prose) && !rel.includes('glossary')) warns.push(`${rel}: mentions APR without "contract parameter"`)
 }
+
+// L-component keys must exist in the registry (an unknown key renders a gap chip,
+// but a missing entry is still a defect — the URL was meant to be verified).
+const registry = new Set([...readFileSync(join(ROOT, 'src/lib/links.ts'), 'utf8').matchAll(/^  ([A-Za-z0-9_]+):/gm)].map(m => m[1]))
+for (const f of files) {
+  const rel = relative(ROOT, f)
+  for (const m of readFileSync(f, 'utf8').matchAll(/<L\s+k="([A-Za-z0-9_]+)"/g)) {
+    if (!registry.has(m[1])) fails.push(`${rel}: <L k="${m[1]}"> not in links.ts`)
+  }
+}
 for (const p of readdirSync(join(ROOT, 'static/logos'))) if (/uniswap/i.test(p)) fails.push(`static/logos/${p} must not exist`)
 if (!existsSync(join(ROOT, 'static/llms.txt'))) warns.push('static/llms.txt not generated yet (prebuild creates it)')
 
